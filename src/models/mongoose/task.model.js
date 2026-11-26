@@ -14,10 +14,24 @@ const taskSchema = new Schema(
     dueDate: { type: Date },
 
     // TODO 1: reminder: documento embebido 1:1 (sin `_id`). El campo reminder es un objeto que contiene dos campos propios: date (Date) y type (String).
+    reminder:{
+      enum:["Data","String"],
+    },
 
     // TODO 2: category (ObjectId, obligatorio (`required`), referencia (`ref`) al modelo Category).
+    category:{
+      type:Schema.ObjectId,
+      required:true,
+      ref:"Category"
+    },
 
     // TODO 3: owner (ObjectId, obligatorio (`required`), referencia (`ref`) al modelo User).
+    owner:{
+      type:Schema.ObjectId,
+      required:true,
+      ref:"User"
+    },
+
   },
   { timestamps: true, versionKey: false },
 );

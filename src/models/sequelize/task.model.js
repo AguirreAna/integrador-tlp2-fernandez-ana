@@ -19,6 +19,5 @@ export const TaskModel = sequelize.define(
   // TODO 1: En las opciones de `TaskModel`, activar el borrado lógico (`paranoid`): al eliminar una tarea no se borra la fila, solo se completa la columna `deletedAt`.
   {
   paranoid:true,
-  deleteAt:true
   }
 );
